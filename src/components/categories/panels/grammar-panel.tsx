@@ -30,7 +30,7 @@ export function GrammarPanel({ assessmentId }: { assessmentId: string }) {
   if (rows.length === 0) {
     return (
       <Card>
-        <CardContent className="py-6 text-sm text-slate-600">
+        <CardContent className="py-6 text-sm text-slate-400">
           No local grammar subtype breakdown is attached to this assessment yet.
         </CardContent>
       </Card>
@@ -47,26 +47,38 @@ export function GrammarPanel({ assessmentId }: { assessmentId: string }) {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="h-[280px] w-full">
+          <div className="h-[305px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={rows} margin={{ top: 8, right: 12, left: -12, bottom: 28 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+              <BarChart data={rows} margin={{ top: 8, right: 12, left: -12, bottom: 56 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
                 <XAxis
                   dataKey="label"
-                  tick={{ fontSize: 11, fill: "#475569" }}
+                  tick={{ fontSize: 11, fill: "#94a3b8" }}
+                  axisLine={{ stroke: "#334155" }}
+                  tickLine={{ stroke: "#334155" }}
                   angle={-25}
                   textAnchor="end"
                   interval={0}
                 />
-                <YAxis tick={{ fontSize: 11, fill: "#475569" }} allowDecimals={false} />
-                <Tooltip
-                  contentStyle={{
-                    borderRadius: "8px",
-                    border: "1px solid #e2e8f0",
-                    fontSize: "12px",
-                  }}
+                <YAxis
+                  tick={{ fontSize: 11, fill: "#94a3b8" }}
+                  axisLine={{ stroke: "#334155" }}
+                  tickLine={{ stroke: "#334155" }}
+                  allowDecimals={false}
                 />
-                <Bar dataKey="count" name="Error count" fill="#334155" radius={[4, 4, 0, 0]} />
+                <Tooltip
+                  cursor={{ fill: "rgba(148, 163, 184, 0.08)" }}
+                  contentStyle={{
+                    backgroundColor: "#0f172a",
+                    borderRadius: "8px",
+                    border: "1px solid #334155",
+                    fontSize: "12px",
+                    color: "#f1f5f9",
+                  }}
+                  labelStyle={{ color: "#e2e8f0" }}
+                  itemStyle={{ color: "#93c5fd" }}
+                />
+                <Bar dataKey="count" name="Error count" fill="#60a5fa" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -92,7 +104,7 @@ export function GrammarPanel({ assessmentId }: { assessmentId: string }) {
             <TableBody>
               {rows.map((r) => (
                 <TableRow key={r.subtype}>
-                  <TableCell className="font-medium whitespace-nowrap">
+                  <TableCell className="font-medium text-slate-100 whitespace-nowrap">
                     {r.label}
                   </TableCell>
                   <TableCell className="text-right tabular-nums">{r.count}</TableCell>
@@ -103,10 +115,10 @@ export function GrammarPanel({ assessmentId }: { assessmentId: string }) {
                     <Badge variant="neutral">{r.selfCorrectedCount}</Badge>
                   </TableCell>
                   <TableCell className="text-xs max-w-[260px]">
-                    <div className="line-through text-red-700/80">{r.exampleOriginal}</div>
-                    <div className="text-emerald-800 mt-0.5">{r.exampleCorrected}</div>
+                    <div className="line-through text-red-400/90">{r.exampleOriginal}</div>
+                    <div className="text-emerald-400 mt-0.5">{r.exampleCorrected}</div>
                   </TableCell>
-                  <TableCell className="text-xs text-slate-600 max-w-[240px]">
+                  <TableCell className="text-xs text-slate-400 max-w-[240px]">
                     {r.rule}
                   </TableCell>
                 </TableRow>

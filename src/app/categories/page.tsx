@@ -20,10 +20,10 @@ export default function CategoriesDirectoryPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-50">
           Assessment Categories
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-slate-400">
           Seven independent measurement areas. Inspect definitions, raw numerators/denominators, examples, trends, and linked recommendations separately.
         </p>
       </div>
@@ -40,7 +40,7 @@ export default function CategoriesDirectoryPage() {
           );
 
           return (
-            <Card key={cat.id} className="flex flex-col">
+            <Card key={cat.id} className="flex flex-col transition-colors hover:border-slate-700">
               <CardHeader>
                 <div className="flex items-start justify-between gap-2">
                   <CardTitle>{cat.displayOrder}. {cat.name}</CardTitle>
@@ -50,14 +50,14 @@ export default function CategoriesDirectoryPage() {
                 </div>
                 <CardDescription>{cat.description}</CardDescription>
               </CardHeader>
-              <CardContent className="flex-1 space-y-2 text-xs text-slate-600">
+              <CardContent className="flex-1 space-y-2 text-xs text-slate-400">
                 <p>
-                  <strong className="text-slate-800">Measures:</strong>{" "}
+                  <strong className="text-slate-200">Measures:</strong>{" "}
                   {cat.whatItMeasures}
                 </p>
                 {cat.exclusionsNote && (
                   <p>
-                    <strong className="text-slate-800">Boundary rule:</strong>{" "}
+                    <strong className="text-slate-200">Boundary rule:</strong>{" "}
                     {cat.exclusionsNote}
                   </p>
                 )}
@@ -81,7 +81,7 @@ export default function CategoriesDirectoryPage() {
                 </span>
                 <Link
                   href={`/categories/${cat.slug}`}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:underline whitespace-nowrap"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-blue-400 hover:text-blue-300 hover:underline whitespace-nowrap"
                 >
                   Analyse
                   <ArrowRight className="h-3.5 w-3.5" />

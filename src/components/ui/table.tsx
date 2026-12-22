@@ -8,7 +8,7 @@ export function Table({
   return (
     <div className="w-full overflow-x-auto">
       <table
-        className={cn("w-full border-collapse text-sm text-slate-800", className)}
+        className={cn("w-full border-collapse text-sm text-slate-200", className)}
         {...props}
       />
     </div>
@@ -21,7 +21,7 @@ export function TableHeader({
 }: React.HTMLAttributes<HTMLTableSectionElement>) {
   return (
     <thead
-      className={cn("border-b border-slate-200 bg-slate-50/80 text-xs uppercase tracking-wide text-slate-500", className)}
+      className={cn("border-b border-slate-800 bg-[#151b26] text-xs uppercase tracking-wide text-slate-400", className)}
       {...props}
     />
   );
@@ -31,7 +31,7 @@ export function TableBody({
   className,
   ...props
 }: React.HTMLAttributes<HTMLTableSectionElement>) {
-  return <tbody className={cn("divide-y divide-slate-100", className)} {...props} />;
+  return <tbody className={cn("divide-y divide-slate-800/70", className)} {...props} />;
 }
 
 export function TableRow({
@@ -40,7 +40,7 @@ export function TableRow({
 }: React.HTMLAttributes<HTMLTableRowElement>) {
   return (
     <tr
-      className={cn("transition-colors hover:bg-slate-50/70", className)}
+      className={cn("transition-colors hover:bg-slate-800/40", className)}
       {...props}
     />
   );

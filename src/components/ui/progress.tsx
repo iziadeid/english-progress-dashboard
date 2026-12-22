@@ -18,13 +18,13 @@ export function Progress({
     <ProgressPrimitive.Root
       value={safeVal}
       className={cn(
-        "relative h-2 w-full overflow-hidden rounded-full bg-slate-100",
+        "relative h-2 w-full overflow-hidden rounded-full bg-slate-800",
         className
       )}
     >
       <ProgressPrimitive.Indicator
         className={cn(
-          "h-full w-full flex-1 bg-slate-700 transition-transform",
+          "h-full w-full flex-1 bg-blue-500 transition-transform",
           indicatorClassName
         )}
         style={{ transform: `translateX(-${100 - safeVal}%)` }}

@@ -29,7 +29,7 @@ export function FluencyPanel({ assessmentId }: { assessmentId: string }) {
   if (!details) {
     return (
       <Card>
-        <CardContent className="py-6 text-sm text-slate-600">
+        <CardContent className="py-6 text-sm text-slate-400">
           No timestamped fluency details are attached to this assessment yet.
         </CardContent>
       </Card>
@@ -68,10 +68,10 @@ export function FluencyPanel({ assessmentId }: { assessmentId: string }) {
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-semibold tabular-nums">
-              {articulationRate ?? "—"} <span className="text-sm font-normal text-slate-500">WPM</span>
+            <div className="text-2xl font-semibold text-slate-50 tabular-nums">
+              {articulationRate ?? "—"} <span className="text-sm font-normal text-slate-400">WPM</span>
             </div>
-            <p className="text-xs text-slate-500 mt-1 tabular-nums">
+            <p className="text-xs text-slate-400 mt-1 tabular-nums">
               {details.totalWords.toLocaleString()} words ÷ {formatDuration(details.actualSpeakingSeconds)} speaking
             </p>
           </CardContent>
@@ -85,10 +85,10 @@ export function FluencyPanel({ assessmentId }: { assessmentId: string }) {
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-semibold tabular-nums">
-              {recordingRate ?? "—"} <span className="text-sm font-normal text-slate-500">WPM</span>
+            <div className="text-2xl font-semibold text-slate-50 tabular-nums">
+              {recordingRate ?? "—"} <span className="text-sm font-normal text-slate-400">WPM</span>
             </div>
-            <p className="text-xs text-slate-500 mt-1 tabular-nums">
+            <p className="text-xs text-slate-400 mt-1 tabular-nums">
               {details.totalWords.toLocaleString()} words ÷ {formatDuration(details.recordingDurationSeconds)} total
             </p>
           </CardContent>
@@ -99,10 +99,10 @@ export function FluencyPanel({ assessmentId }: { assessmentId: string }) {
             <CardDescription className="text-xs uppercase">Speech Time %</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-semibold tabular-nums">
+            <div className="text-2xl font-semibold text-slate-50 tabular-nums">
               {speechTimePct ?? "—"}%
             </div>
-            <p className="text-xs text-slate-500 mt-1 tabular-nums">
+            <p className="text-xs text-slate-400 mt-1 tabular-nums">
               Within-turn pauses: {formatDuration(details.totalPauseDurationSeconds)}
             </p>
           </CardContent>
@@ -113,10 +113,10 @@ export function FluencyPanel({ assessmentId }: { assessmentId: string }) {
             <CardDescription className="text-xs uppercase">Fillers / 100 Words</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-semibold tabular-nums">
+            <div className="text-2xl font-semibold text-slate-50 tabular-nums">
               {fillersPer100 ?? "—"}
             </div>
-            <p className="text-xs text-slate-500 mt-1 tabular-nums">
+            <p className="text-xs text-slate-400 mt-1 tabular-nums">
               {details.fillerCount} / {details.totalWords.toLocaleString()} words
             </p>
           </CardContent>
@@ -132,8 +132,8 @@ export function FluencyPanel({ assessmentId }: { assessmentId: string }) {
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-xl font-semibold tabular-nums">{details.longPauseCount}</div>
-            <p className="text-xs text-slate-500">Within-turn silence only</p>
+            <div className="text-xl font-semibold text-slate-50 tabular-nums">{details.longPauseCount}</div>
+            <p className="text-xs text-slate-400">Within-turn silence only</p>
           </CardContent>
         </Card>
         <Card>
@@ -141,8 +141,8 @@ export function FluencyPanel({ assessmentId }: { assessmentId: string }) {
             <CardDescription className="text-xs uppercase">Self-Corrections</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-xl font-semibold tabular-nums">{details.selfCorrectionsCount}</div>
-            <p className="text-xs text-slate-500">Repairs during speaking turns</p>
+            <div className="text-xl font-semibold text-slate-50 tabular-nums">{details.selfCorrectionsCount}</div>
+            <p className="text-xs text-slate-400">Repairs during speaking turns</p>
           </CardContent>
         </Card>
         <Card>
@@ -150,8 +150,8 @@ export function FluencyPanel({ assessmentId }: { assessmentId: string }) {
             <CardDescription className="text-xs uppercase">Restarts</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-xl font-semibold tabular-nums">{details.restartsCount}</div>
-            <p className="text-xs text-slate-500">False starts / rephrased openings</p>
+            <div className="text-xl font-semibold text-slate-50 tabular-nums">{details.restartsCount}</div>
+            <p className="text-xs text-slate-400">False starts / rephrased openings</p>
           </CardContent>
         </Card>
       </div>
@@ -176,8 +176,8 @@ export function FluencyPanel({ assessmentId }: { assessmentId: string }) {
             <TableBody>
               {details.behavioralDescriptors.map((d) => (
                 <TableRow key={d.criterion}>
-                  <TableCell className="font-medium whitespace-nowrap">{d.criterion}</TableCell>
-                  <TableCell className="text-xs text-slate-700 max-w-[260px]">{d.b2Descriptor}</TableCell>
+                  <TableCell className="font-medium text-slate-100 whitespace-nowrap">{d.criterion}</TableCell>
+                  <TableCell className="text-xs text-slate-300 max-w-[260px]">{d.b2Descriptor}</TableCell>
                   <TableCell>
                     {d.observedStatus === "consistent" ? (
                       <Badge variant="success">
@@ -198,7 +198,7 @@ export function FluencyPanel({ assessmentId }: { assessmentId: string }) {
                       <Badge variant="neutral">Not assessed</Badge>
                     )}
                   </TableCell>
-                  <TableCell className="text-xs text-slate-600 max-w-[280px]">{d.evidenceNote}</TableCell>
+                  <TableCell className="text-xs text-slate-400 max-w-[280px]">{d.evidenceNote}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

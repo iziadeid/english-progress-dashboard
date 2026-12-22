@@ -165,10 +165,10 @@ export default function VocabularyPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-50">
             Vocabulary Bank
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-400">
             Separated into Activation (retrieval struggles) and Precision (incorrect or unnatural choices).
           </p>
         </div>
@@ -248,11 +248,11 @@ export default function VocabularyPage() {
                       {filtered.map((entry) => (
                         <TableRow key={entry.id}>
                           <TableCell className="min-w-[180px]">
-                            <div className="font-semibold text-slate-900">
+                            <div className="font-semibold text-slate-100">
                               {entry.expression}
                             </div>
                             {entry.arabicTranslation && (
-                              <div className="text-xs text-slate-500 mt-0.5" dir="rtl">
+                              <div className="text-xs text-slate-400 mt-0.5" dir="rtl">
                                 {entry.arabicTranslation}
                               </div>
                             )}
@@ -261,18 +261,18 @@ export default function VocabularyPage() {
                             </Badge>
                           </TableCell>
                           <TableCell className="max-w-[320px] text-xs">
-                            <p className="text-slate-800">{entry.meaning}</p>
-                            <p className="mt-1 italic text-slate-500">&ldquo;{entry.example}&rdquo;</p>
+                            <p className="text-slate-200">{entry.meaning}</p>
+                            <p className="mt-1 italic text-slate-400">&ldquo;{entry.example}&rdquo;</p>
                             {entry.spontaneousUseVerified && (
-                              <p className="mt-1 text-emerald-800 inline-flex items-center gap-1">
+                              <p className="mt-1 text-emerald-400 inline-flex items-center gap-1">
                                 <CheckCircle2 className="h-3 w-3" />
                                 Spontaneous use verified {formatDate(entry.spontaneousUseDate)}
                               </p>
                             )}
                           </TableCell>
-                          <TableCell className="text-xs text-slate-600">
+                          <TableCell className="text-xs text-slate-400">
                             {entry.originalExpression ? (
-                              <span className="line-through text-red-700/80">
+                              <span className="line-through text-red-400/90">
                                 {entry.originalExpression}
                               </span>
                             ) : (
@@ -303,7 +303,7 @@ export default function VocabularyPage() {
                               aria-label={`Delete ${entry.expression}`}
                               onClick={() => setDeleteTarget(entry)}
                             >
-                              <Trash2 className="h-4 w-4 text-slate-400 hover:text-red-600" />
+                              <Trash2 className="h-4 w-4 text-slate-400 hover:text-red-400" />
                             </Button>
                           </TableCell>
                         </TableRow>
@@ -331,34 +331,34 @@ export default function VocabularyPage() {
           <form onSubmit={handleAdd} className="space-y-3 text-xs">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="font-medium text-slate-700">Expression</label>
+                <label className="font-medium text-slate-300">Expression</label>
                 <Input value={expr} onChange={(e) => setExpr(e.target.value)} className="mt-1" required />
               </div>
               <div>
-                <label className="font-medium text-slate-700">Arabic translation (optional)</label>
+                <label className="font-medium text-slate-300">Arabic translation (optional)</label>
                 <Input value={arabic} onChange={(e) => setArabic(e.target.value)} dir="rtl" className="mt-1" />
               </div>
             </div>
             <div>
-              <label className="font-medium text-slate-700">Meaning</label>
+              <label className="font-medium text-slate-300">Meaning</label>
               <Input value={meaning} onChange={(e) => setMeaning(e.target.value)} className="mt-1" required />
             </div>
             <div>
-              <label className="font-medium text-slate-700">Natural example sentence</label>
+              <label className="font-medium text-slate-300">Natural example sentence</label>
               <Textarea value={example} onChange={(e) => setExample(e.target.value)} className="mt-1 min-h-[60px]" required />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="font-medium text-slate-700">Context</label>
+                <label className="font-medium text-slate-300">Context</label>
                 <Input value={context} onChange={(e) => setContext(e.target.value)} placeholder="e.g., Project update" className="mt-1" required />
               </div>
               <div>
-                <label className="font-medium text-slate-700">Original expression (optional)</label>
+                <label className="font-medium text-slate-300">Original expression (optional)</label>
                 <Input value={origExpr} onChange={(e) => setOrigExpr(e.target.value)} placeholder="What you said instead" className="mt-1" />
               </div>
             </div>
             <div>
-              <label className="font-medium text-slate-700">Source issue (optional)</label>
+              <label className="font-medium text-slate-300">Source issue (optional)</label>
               <NativeSelect value={issueId} onChange={(e) => setIssueId(e.target.value)} className="mt-1">
                 <option value="">None</option>
                 {state.issues.map((i) => (
@@ -386,11 +386,11 @@ export default function VocabularyPage() {
           </DialogHeader>
           <form onSubmit={confirmSpontaneousUse} className="space-y-3 text-xs">
             <div>
-              <label className="font-medium text-slate-700">Date of spontaneous use</label>
+              <label className="font-medium text-slate-300">Date of spontaneous use</label>
               <Input type="date" value={useDate} onChange={(e) => setUseDate(e.target.value)} className="mt-1" required />
             </div>
             <div>
-              <label className="font-medium text-slate-700">Context / utterance evidence</label>
+              <label className="font-medium text-slate-300">Context / utterance evidence</label>
               <Textarea
                 value={useContext}
                 onChange={(e) => setUseContext(e.target.value)}

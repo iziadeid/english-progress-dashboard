@@ -63,10 +63,10 @@ function SidebarNav({
             onClick={onNavigate}
             title={collapsed ? item.label : undefined}
             className={cn(
-              "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+              "flex items-center gap-3 rounded-lg border px-3 py-2 text-sm font-medium transition-colors",
               active
-                ? "bg-slate-900 text-white"
-                : "text-slate-700 hover:bg-slate-100 hover:text-slate-950",
+                ? "border-slate-700/70 bg-slate-800/90 text-white shadow-[0_1px_2px_rgba(0,0,0,0.3)]"
+                : "border-transparent text-slate-400 hover:bg-slate-800/50 hover:text-slate-100",
               collapsed && "justify-center px-2"
             )}
           >
@@ -92,11 +92,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Desktop collapsible sidebar */}
       <aside
         className={cn(
-          "hidden md:flex shrink-0 flex-col border-r border-slate-200 bg-white transition-[width] duration-200",
+          "hidden md:flex shrink-0 flex-col border-r border-slate-800/80 bg-[#0d1118] transition-[width] duration-200",
           collapsed ? "w-[68px]" : "w-[240px]"
         )}
       >
-        <div className="flex h-14 items-center justify-between border-b border-slate-200 px-3">
+        <div className="flex h-14 items-center justify-between border-b border-slate-800/80 px-3">
           <Link
             href="/"
             className={cn(
@@ -104,15 +104,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               collapsed && "justify-center w-full"
             )}
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-slate-900 text-white">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-500/30 bg-blue-600/20 text-blue-400">
               <BarChart3 className="h-4 w-4" />
             </div>
             {!collapsed && (
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-slate-900 leading-tight">
+                <p className="truncate text-sm font-semibold text-slate-100 leading-tight">
                   English B2 Lab
                 </p>
-                <p className="truncate text-[11px] text-slate-500">
+                <p className="truncate text-[11px] text-slate-400">
                   Evidence Dashboard
                 </p>
               </div>
@@ -121,12 +121,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
 
         <div className="flex-1 overflow-y-auto">
-          <Suspense fallback={<div className="px-3 py-4 text-xs text-slate-400">Loading...</div>}>
+          <Suspense fallback={<div className="px-3 py-4 text-xs text-slate-500">Loading...</div>}>
             <SidebarNav collapsed={collapsed} />
           </Suspense>
         </div>
 
-        <div className="border-t border-slate-200 p-2">
+        <div className="border-t border-slate-800/80 p-2">
           <Button
             variant="ghost"
             size="sm"
@@ -149,18 +149,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Mobile navigation drawer */}
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
         <SheetContent side="left" className="p-0">
-          <div className="flex h-14 items-center gap-2.5 border-b border-slate-200 px-4">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-slate-900 text-white">
+          <div className="flex h-14 items-center gap-2.5 border-b border-slate-800/80 px-4">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-500/30 bg-blue-600/20 text-blue-400">
               <BarChart3 className="h-4 w-4" />
             </div>
             <div>
-              <SheetTitle className="text-sm font-semibold text-slate-900 leading-tight">
+              <SheetTitle className="text-sm font-semibold text-slate-100 leading-tight">
                 English B2 Lab
               </SheetTitle>
-              <p className="text-[11px] text-slate-500">Evidence Dashboard</p>
+              <p className="text-[11px] text-slate-400">Evidence Dashboard</p>
             </div>
           </div>
-          <Suspense fallback={<div className="px-3 py-4 text-xs text-slate-400">Loading...</div>}>
+          <Suspense fallback={<div className="px-3 py-4 text-xs text-slate-500">Loading...</div>}>
             <SidebarNav collapsed={false} onNavigate={() => setMobileOpen(false)} />
           </Suspense>
         </SheetContent>
@@ -168,7 +168,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Main area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-4 backdrop-blur-xs lg:px-6">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-slate-800/80 bg-[#0d1118]/90 px-4 backdrop-blur-md lg:px-6">
           <div className="flex items-center gap-2.5 min-w-0">
             <Button
               variant="ghost"

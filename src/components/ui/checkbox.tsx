@@ -12,7 +12,7 @@ export function Checkbox({
   return (
     <CheckboxPrimitive.Root
       className={cn(
-        "peer h-4 w-4 shrink-0 rounded border border-slate-300 bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 data-[state=checked]:border-slate-900 data-[state=checked]:bg-slate-900 data-[state=checked]:text-white disabled:opacity-50 cursor-pointer",
+        "peer h-4 w-4 shrink-0 rounded border border-slate-600 bg-[#0d1118] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 data-[state=checked]:border-blue-500 data-[state=checked]:bg-blue-600 data-[state=checked]:text-white disabled:opacity-50 cursor-pointer",
         className
       )}
       {...props}

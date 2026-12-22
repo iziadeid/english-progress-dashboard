@@ -121,11 +121,11 @@ export default function PracticePlanPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-50">
           Practice Plan
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Designed for <strong>~20 minutes per day</strong>. Active priorities are strictly capped at <strong>3</strong> and linked directly to verified issues.
+        <p className="mt-1 text-sm text-slate-400">
+          Designed for <strong className="text-slate-200">~20 minutes per day</strong>. Active priorities are strictly capped at <strong className="text-slate-200">3</strong> and linked directly to verified issues.
         </p>
       </div>
 
@@ -164,7 +164,7 @@ export default function PracticePlanPage() {
           <form onSubmit={handleLogSession} className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="sm:col-span-2">
-                <label className="text-xs font-medium text-slate-700">Target recommendation</label>
+                <label className="text-xs font-medium text-slate-300">Target recommendation</label>
                 <NativeSelect
                   value={selectedRecId}
                   onChange={(e) => setSelectedRecId(e.target.value)}
@@ -179,7 +179,7 @@ export default function PracticePlanPage() {
                 </NativeSelect>
               </div>
               <div>
-                <label className="text-xs font-medium text-slate-700">Self-check rating (1–5)</label>
+                <label className="text-xs font-medium text-slate-300">Self-check rating (1–5)</label>
                 <Input
                   type="number"
                   min={1}
@@ -200,7 +200,7 @@ export default function PracticePlanPage() {
               ].map((block) => (
                 <label
                   key={block.label}
-                  className="flex items-start gap-2.5 rounded-md border border-slate-200 p-3 cursor-pointer hover:bg-slate-50"
+                  className="flex items-start gap-2.5 rounded-lg border border-slate-800 bg-[#0d1118] p-3 cursor-pointer hover:border-slate-700 hover:bg-slate-800/40"
                 >
                   <Checkbox
                     checked={block.checked}
@@ -208,8 +208,8 @@ export default function PracticePlanPage() {
                     className="mt-0.5"
                   />
                   <div>
-                    <div className="text-xs font-semibold text-slate-900">{block.label}</div>
-                    <div className="text-[11px] text-slate-500">{block.desc}</div>
+                    <div className="text-xs font-semibold text-slate-100">{block.label}</div>
+                    <div className="text-[11px] text-slate-400">{block.desc}</div>
                   </div>
                 </label>
               ))}
@@ -261,11 +261,11 @@ export default function PracticePlanPage() {
 
       {/* Active Priorities (Max 3) */}
       <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-slate-900">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <h2 className="text-lg font-semibold text-slate-100">
             Active Priorities ({activePriorities.length} / 3 max)
           </h2>
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-slate-400">
             Ranked by frequency, severity, persistence, communication impact, professional relevance &amp; ease.
           </span>
         </div>
@@ -274,45 +274,45 @@ export default function PracticePlanPage() {
           {activePriorities.map((rec) => {
             const score = calculateRecommendationPriorityScore(rec);
             return (
-              <Card key={rec.id} className="flex flex-col border-blue-200">
+              <Card key={rec.id} className="flex flex-col border-blue-500/35">
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between gap-2">
                     <Badge variant="info">Priority #{rec.priorityRank}</Badge>
-                    <span className="text-xs text-slate-500 tabular-nums">
+                    <span className="text-xs text-slate-400 tabular-nums">
                       Score {score}/100
                     </span>
                   </div>
                   <CardTitle className="text-sm mt-1">{rec.title}</CardTitle>
                 </CardHeader>
-                <CardContent className="flex-1 space-y-2 text-xs text-slate-700">
+                <CardContent className="flex-1 space-y-2 text-xs text-slate-300">
                   <div>
-                    <strong>1. Problem:</strong> {rec.identifiedProblem}
+                    <strong className="text-slate-100">1. Problem:</strong> {rec.identifiedProblem}
                   </div>
                   <div>
-                    <strong>2. Evidence:</strong> {rec.evidence}
+                    <strong className="text-slate-100">2. Evidence:</strong> {rec.evidence}
                   </div>
                   <div>
-                    <strong>3. Explanation:</strong> {rec.explanation}
+                    <strong className="text-slate-100">3. Explanation:</strong> {rec.explanation}
                   </div>
                   <div>
-                    <strong>4. Targeted exercise:</strong> {rec.targetedExercise}
+                    <strong className="text-slate-100">4. Targeted exercise:</strong> {rec.targetedExercise}
                   </div>
                   <div>
-                    <strong>5. Speaking exercise:</strong> {rec.speakingExercise}
+                    <strong className="text-slate-100">5. Speaking exercise:</strong> {rec.speakingExercise}
                   </div>
                   <div>
-                    <strong>6. Success criteria:</strong> {rec.successCriteria}
+                    <strong className="text-slate-100">6. Success criteria:</strong> {rec.successCriteria}
                   </div>
-                  <div className="flex items-center gap-2 text-slate-500 pt-1">
+                  <div className="flex items-center gap-2 text-slate-400 pt-1">
                     <Calendar className="h-3.5 w-3.5" />
-                    <strong>7. Verify:</strong> {formatDate(rec.verificationDate)}
+                    <strong className="text-slate-200">7. Verify:</strong> {formatDate(rec.verificationDate)}
                   </div>
                   <div>
-                    <strong>8. Result:</strong> {rec.result ?? "Pending"}
+                    <strong className="text-slate-100">8. Result:</strong> {rec.result ?? "Pending"}
                   </div>
                 </CardContent>
                 <CardFooter>
-                  <span className="text-[11px] text-slate-500">
+                  <span className="text-[11px] text-slate-400">
                     ~{rec.estimatedMinutesPerDay} min/day
                   </span>
                   <Button
@@ -353,8 +353,8 @@ export default function PracticePlanPage() {
               {queuedRecs.map((rec) => (
                 <TableRow key={rec.id}>
                   <TableCell>
-                    <div className="font-medium text-xs text-slate-900">{rec.title}</div>
-                    <p className="text-[11px] text-slate-500 mt-0.5">{rec.identifiedProblem}</p>
+                    <div className="font-medium text-xs text-slate-100">{rec.title}</div>
+                    <p className="text-[11px] text-slate-400 mt-0.5">{rec.identifiedProblem}</p>
                   </TableCell>
                   <TableCell className="text-right tabular-nums text-xs">
                     {calculateRecommendationPriorityScore(rec)}/100
@@ -412,7 +412,7 @@ export default function PracticePlanPage() {
                     <TableCell className="text-xs whitespace-nowrap">
                       {formatDate(ps.sessionDate)}
                     </TableCell>
-                    <TableCell className="text-xs font-medium">
+                    <TableCell className="text-xs font-medium text-slate-100">
                       {rec?.title ?? ps.recommendationId}
                     </TableCell>
                     <TableCell className="text-xs">
@@ -424,7 +424,7 @@ export default function PracticePlanPage() {
                         )}
                       </div>
                     </TableCell>
-                    <TableCell className="text-xs text-slate-600 max-w-xs">
+                    <TableCell className="text-xs text-slate-400 max-w-xs">
                       {ps.notes ?? "—"}
                     </TableCell>
                     <TableCell className="text-right">
@@ -434,7 +434,7 @@ export default function PracticePlanPage() {
                         aria-label="Delete session"
                         onClick={() => deletePracticeSession(ps.id)}
                       >
-                        <Trash2 className="h-4 w-4 text-slate-400 hover:text-red-600" />
+                        <Trash2 className="h-4 w-4 text-slate-400 hover:text-red-400" />
                       </Button>
                     </TableCell>
                   </TableRow>

@@ -109,15 +109,15 @@ export function CategoryDetailTemplate({ slug }: { slug: CategorySlug }) {
         <div>
           <Link
             href="/categories"
-            className="mb-2 inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-900"
+            className="mb-2 inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-slate-100"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             All categories
           </Link>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-50">
             {category.name}
           </h1>
-          <p className="mt-1 max-w-3xl text-sm text-slate-600">
+          <p className="mt-1 max-w-3xl text-sm text-slate-400">
             {category.description}
           </p>
         </div>
@@ -148,11 +148,11 @@ export function CategoryDetailTemplate({ slug }: { slug: CategorySlug }) {
               <CardHeader>
                 <CardTitle className="text-base">What this category measures</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3 text-sm text-slate-700 leading-relaxed">
+              <CardContent className="space-y-3 text-sm text-slate-300 leading-relaxed">
                 <p>{category.whatItMeasures}</p>
                 {category.exclusionsNote && (
                   <Alert variant="neutral" className="text-xs">
-                    <Info className="h-4 w-4 shrink-0 mt-0.5 text-slate-500" />
+                    <Info className="h-4 w-4 shrink-0 mt-0.5 text-slate-400" />
                     <span>
                       <strong>Scope boundary:</strong> {category.exclusionsNote}
                     </span>
@@ -170,17 +170,17 @@ export function CategoryDetailTemplate({ slug }: { slug: CategorySlug }) {
               </CardHeader>
               <CardContent className="space-y-2.5 text-xs">
                 {categoryBenchmarks.length === 0 ? (
-                  <p className="text-slate-600">
+                  <p className="text-slate-400">
                     No numeric pass/fail target is set. Evaluated using descriptive indicators and behavioral B2 descriptors.
                   </p>
                 ) : (
                   categoryBenchmarks.map((bm) => (
                     <div
                       key={bm.id}
-                      className="rounded-md border border-slate-200 bg-slate-50/70 p-2.5"
+                      className="rounded-md border border-slate-800 bg-[#0d1118] p-2.5"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-medium text-slate-900">{bm.metricLabel}</span>
+                        <span className="font-medium text-slate-100">{bm.metricLabel}</span>
                         <Badge variant="outline">{bm.targetDisplay}</Badge>
                       </div>
                       <p className="mt-1 text-[11px] text-slate-500">
@@ -202,31 +202,31 @@ export function CategoryDetailTemplate({ slug }: { slug: CategorySlug }) {
                 <Card key={m.id}>
                   <CardHeader className="pb-2">
                     <div className="flex items-start justify-between gap-2">
-                      <CardDescription className="text-xs font-medium text-slate-700">
+                      <CardDescription className="text-xs font-medium text-slate-300">
                         {m.metricName}
                       </CardDescription>
                       <EvaluationBadge status={ev.status} label={ev.label} />
                     </div>
                   </CardHeader>
                   <CardContent className="space-y-1">
-                    <div className="text-2xl font-semibold text-slate-900 tabular-nums">
+                    <div className="text-2xl font-semibold text-slate-50 tabular-nums">
                       {m.numericValue !== null ? `${m.numericValue} ` : "Not assessed"}
                       {m.numericValue !== null && (
-                        <span className="text-xs font-normal text-slate-500">{m.unit}</span>
+                        <span className="text-xs font-normal text-slate-400">{m.unit}</span>
                       )}
                     </div>
                     {raw && (
-                      <p className="text-xs text-slate-500 tabular-nums">
+                      <p className="text-xs text-slate-400 tabular-nums">
                         Raw numerator / denominator: {raw}
                       </p>
                     )}
                     {bm && (
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-400">
                         Provisional target: {bm.targetDisplay}
                       </p>
                     )}
                     {m.notes && (
-                      <p className="text-xs text-slate-600 pt-1">{m.notes}</p>
+                      <p className="text-xs text-slate-400 pt-1">{m.notes}</p>
                     )}
                   </CardContent>
                 </Card>
@@ -248,7 +248,7 @@ export function CategoryDetailTemplate({ slug }: { slug: CategorySlug }) {
             </CardHeader>
             <CardContent className="p-0">
               {categoryMeasurements.length === 0 ? (
-                <div className="p-6 text-sm text-slate-600">
+                <div className="p-6 text-sm text-slate-400">
                   No measurements stored for this category yet.
                 </div>
               ) : (
@@ -267,7 +267,7 @@ export function CategoryDetailTemplate({ slug }: { slug: CategorySlug }) {
                   <TableBody>
                     {categoryMeasurements.map((m) => (
                       <TableRow key={m.id}>
-                        <TableCell className="font-medium">{m.metricName}</TableCell>
+                        <TableCell className="font-medium text-slate-100">{m.metricName}</TableCell>
                         <TableCell className="text-right tabular-nums">
                           {m.numericValue ?? "Not assessed"}
                         </TableCell>
@@ -277,7 +277,7 @@ export function CategoryDetailTemplate({ slug }: { slug: CategorySlug }) {
                         <TableCell className="text-right tabular-nums">
                           {m.denominator ?? "—"}
                         </TableCell>
-                        <TableCell className="text-xs text-slate-600">{m.unit}</TableCell>
+                        <TableCell className="text-xs text-slate-400">{m.unit}</TableCell>
                         <TableCell className="text-xs">{m.benchmarkVersion ?? "—"}</TableCell>
                         <TableCell>
                           <Badge variant="neutral">{m.verificationStatus.replace(/_/g, " ")}</Badge>
@@ -312,7 +312,7 @@ export function CategoryDetailTemplate({ slug }: { slug: CategorySlug }) {
                     <CardHeader className="pb-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <CardTitle className="text-base">
-                          <span className="font-mono text-xs text-slate-500 mr-2">
+                          <span className="font-mono text-xs text-slate-400 mr-2">
                             {issue.issueCode}
                           </span>
                           {issue.title}
@@ -325,22 +325,22 @@ export function CategoryDetailTemplate({ slug }: { slug: CategorySlug }) {
                       <CardDescription>{issue.description}</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-3 text-xs">
-                      <div className="rounded-md bg-slate-50 border border-slate-100 p-3">
-                        <div className="text-red-800">
-                          <strong>Original:</strong>{" "}
+                      <div className="rounded-md border border-slate-800 bg-[#0d1118] p-3">
+                        <div className="text-red-400">
+                          <strong className="text-red-300">Original:</strong>{" "}
                           <span className="line-through">{issue.originalExample}</span>
                         </div>
-                        <div className="text-emerald-800 mt-1">
-                          <strong>Corrected:</strong> {issue.correctedExample}
+                        <div className="text-emerald-400 mt-1">
+                          <strong className="text-emerald-300">Corrected:</strong> {issue.correctedExample}
                         </div>
                         {issue.ruleExplanation && (
-                          <div className="text-slate-600 mt-1">
-                            <strong>Explanation:</strong> {issue.ruleExplanation}
+                          <div className="text-slate-400 mt-1">
+                            <strong className="text-slate-200">Explanation:</strong> {issue.ruleExplanation}
                           </div>
                         )}
                       </div>
                       {examples.length > 0 && (
-                        <p className="text-slate-500">
+                        <p className="text-slate-400">
                           {examples.length} grouped supporting example(s) · Frequency: {issue.frequency}
                         </p>
                       )}
@@ -382,7 +382,7 @@ export function CategoryDetailTemplate({ slug }: { slug: CategorySlug }) {
                     const assess = state.assessments.find((a) => a.id === m.assessmentId);
                     return (
                       <TableRow key={m.id}>
-                        <TableCell className="font-medium">
+                        <TableCell className="font-medium text-slate-100">
                           {assess?.name ?? m.assessmentId}
                           {assess?.isDemo && (
                             <Badge variant="neutral" className="ml-2">Example</Badge>
@@ -415,18 +415,18 @@ export function CategoryDetailTemplate({ slug }: { slug: CategorySlug }) {
             </CardHeader>
             <CardContent>
               {categoryVerifications.length === 0 ? (
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-400">
                   No reassessment verification outcomes recorded for this category yet.
                 </p>
               ) : (
                 <div className="space-y-2">
                   {categoryVerifications.map((v) => (
-                    <div key={v.id} className="flex items-start justify-between gap-2 rounded-md border border-slate-200 p-3 text-xs">
+                    <div key={v.id} className="flex items-start justify-between gap-2 rounded-md border border-slate-800 bg-[#0d1118] p-3 text-xs">
                       <div>
-                        <span className="font-semibold text-slate-900">
+                        <span className="font-semibold text-slate-100">
                           {v.outcome.replace(/_/g, " ")}
                         </span>
-                        <p className="text-slate-600 mt-0.5">{v.evidenceNote}</p>
+                        <p className="text-slate-400 mt-0.5">{v.evidenceNote}</p>
                       </div>
                       <span className="text-slate-500 whitespace-nowrap">
                         {formatDate(v.verificationDate)}
@@ -460,27 +460,27 @@ export function CategoryDetailTemplate({ slug }: { slug: CategorySlug }) {
                   </div>
                   <CardDescription>{rec.identifiedProblem}</CardDescription>
                 </CardHeader>
-                <CardContent className="grid gap-3 md:grid-cols-2 text-xs text-slate-700">
+                <CardContent className="grid gap-3 md:grid-cols-2 text-xs text-slate-300">
                   <div>
-                    <p className="font-semibold text-slate-900">Evidence</p>
+                    <p className="font-semibold text-slate-100">Evidence</p>
                     <p className="mt-0.5">{rec.evidence}</p>
                   </div>
                   <div>
-                    <p className="font-semibold text-slate-900">Explanation</p>
+                    <p className="font-semibold text-slate-100">Explanation</p>
                     <p className="mt-0.5">{rec.explanation}</p>
                   </div>
                   <div>
-                    <p className="font-semibold text-slate-900">Targeted Exercise</p>
+                    <p className="font-semibold text-slate-100">Targeted Exercise</p>
                     <p className="mt-0.5">{rec.targetedExercise}</p>
                   </div>
                   <div>
-                    <p className="font-semibold text-slate-900">Speaking Exercise</p>
+                    <p className="font-semibold text-slate-100">Speaking Exercise</p>
                     <p className="mt-0.5">{rec.speakingExercise}</p>
                   </div>
-                  <div className="md:col-span-2 flex flex-wrap items-center gap-4 border-t border-slate-100 pt-2.5 text-slate-600">
+                  <div className="md:col-span-2 flex flex-wrap items-center gap-4 border-t border-slate-800/80 pt-2.5 text-slate-400">
                     <span className="inline-flex items-center gap-1">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" />
-                      <strong>Success criteria:</strong> {rec.successCriteria}
+                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                      <strong className="text-slate-200">Success criteria:</strong> {rec.successCriteria}
                     </span>
                     {rec.verificationDate && (
                       <span className="inline-flex items-center gap-1">

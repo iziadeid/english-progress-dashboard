@@ -19,13 +19,13 @@ export function SheetContent({
 }) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-slate-950/35" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px]" />
       <DialogPrimitive.Content
         className={cn(
-          "fixed top-0 z-50 flex h-full w-full flex-col overflow-y-auto bg-white shadow-xl focus:outline-none",
+          "fixed top-0 z-50 flex h-full w-full flex-col overflow-y-auto bg-[#111620] text-slate-100 shadow-2xl focus:outline-none",
           side === "left"
-            ? "left-0 max-w-[272px] border-r border-slate-200"
-            : "right-0 max-w-xl border-l border-slate-200 p-6",
+            ? "left-0 max-w-[272px] border-r border-slate-800 bg-[#0d1118]"
+            : "right-0 max-w-xl border-l border-slate-800 p-6",
           className
         )}
         {...props}
@@ -34,7 +34,7 @@ export function SheetContent({
         {side === "right" && (
           <DialogPrimitive.Close
             aria-label="Close panel"
-            className="absolute right-4 top-4 rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
+            className="absolute right-4 top-4 rounded-md p-1.5 text-slate-400 hover:bg-slate-800 hover:text-slate-100 cursor-pointer"
           >
             <X className="h-4 w-4" />
           </DialogPrimitive.Close>
@@ -50,7 +50,7 @@ export function SheetTitle({
 }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>) {
   return (
     <DialogPrimitive.Title
-      className={cn("text-lg font-semibold text-slate-900", className)}
+      className={cn("text-lg font-semibold text-slate-100", className)}
       {...props}
     />
   );

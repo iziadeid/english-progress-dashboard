@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
-  --border: #e2e8f0;
-  --input: #cbd5e1;
-  --ring: #2563eb;
-  --primary: #0f172a;
+  --background: #090c11;
+  --foreground: #f1f5f9;
+  --card: #111620;
+  --card-foreground: #f1f5f9;
+  --muted: #151b26;
+  --muted-foreground: #94a3b8;
+  --border: #1e293b;
+  --input: #334155;
+  --ring: #3b82f6;
+  --primary: #2563eb;
   --primary-foreground: #f8fafc;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --accent: #eff6ff;
-  --accent-foreground: #1d4ed8;
+  --secondary: #1e293b;
+  --secondary-foreground: #f1f5f9;
+  --accent: #172554;
+  --accent-foreground: #93c5fd;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
 }
@@ -42,15 +42,47 @@
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-html,
-body {
+html {
+  color-scheme: dark;
   background-color: var(--background);
   color: var(--foreground);
 }
 
 body {
+  background-color: var(--background);
+  color: var(--foreground);
   font-family: var(--font-sans);
   overflow-x: hidden;
+}
+
+select option {
+  background-color: #0d1118;
+  color: #f1f5f9;
+}
+
+/* Subtle dark scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 #090c11;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #090c11;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #273449;
+  border-radius: 9999px;
+  border: 2px solid #090c11;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #3b4c68;
 }
 
 .tabular-nums {

@@ -136,10 +136,10 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-50">
           Settings &amp; Benchmarks
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-slate-400">
           Manage versioned operational B2 benchmarks independently from historical data, review integration contracts, and inspect the audit log.
         </p>
       </div>
@@ -149,7 +149,7 @@ export default function SettingsPage() {
         <CardHeader>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Database className="h-4 w-4 text-slate-700" />
+              <Database className="h-4 w-4 text-slate-300" />
               <CardTitle className="text-base">Storage &amp; Integration Status</CardTitle>
             </div>
             <Badge variant={isSupabaseEnabled ? "success" : "info"}>
@@ -160,7 +160,7 @@ export default function SettingsPage() {
             Credentials are read solely from environment variables (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`). No keys are hardcoded.
           </CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+        <CardContent className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
           <div>
             Active tables mirrored locally: 12 normalized entities (`assessments`, `assessment_runs`, `categories`, `measurements`, `benchmarks`, `issues`, `issue_examples`, `vocabulary_entries`, `recommendations`, `practice_sessions`, `verification_results`, `audit_logs`).
           </div>
@@ -211,9 +211,9 @@ export default function SettingsPage() {
               {state.benchmarks.map((b) => (
                 <TableRow key={b.id} className={!b.isActive ? "opacity-60" : ""}>
                   <TableCell>
-                    <div className="font-medium text-xs text-slate-900">{b.benchmarkName}</div>
-                    <div className="text-[11px] text-slate-500">{b.metricLabel}</div>
-                    <div className="text-[11px] text-slate-400 mt-0.5 max-w-sm">
+                    <div className="font-medium text-xs text-slate-100">{b.benchmarkName}</div>
+                    <div className="text-[11px] text-slate-400">{b.metricLabel}</div>
+                    <div className="text-[11px] text-slate-500 mt-0.5 max-w-sm">
                       {b.justification}
                     </div>
                   </TableCell>
@@ -265,7 +265,7 @@ export default function SettingsPage() {
           </Button>
         </CardHeader>
         <CardContent>
-          <pre className="overflow-x-auto rounded-md border border-slate-200 bg-slate-50 p-4 font-mono text-[11px] text-slate-800">
+          <pre className="overflow-x-auto rounded-lg border border-slate-800 bg-[#0d1118] p-4 font-mono text-[11px] text-slate-200">
             {JSON.stringify(EXAMPLE_INSTINCT_CONTRACT, null, 2)}
           </pre>
         </CardContent>
@@ -295,11 +295,11 @@ export default function SettingsPage() {
                   <TableCell className="text-xs whitespace-nowrap">
                     {formatDate(log.createdAt)}
                   </TableCell>
-                  <TableCell className="text-xs font-mono">
+                  <TableCell className="text-xs font-mono text-slate-300">
                     {log.entityType}
                   </TableCell>
-                  <TableCell className="text-xs font-medium">{log.action}</TableCell>
-                  <TableCell className="text-xs text-slate-600">{log.reason ?? "—"}</TableCell>
+                  <TableCell className="text-xs font-medium text-slate-100">{log.action}</TableCell>
+                  <TableCell className="text-xs text-slate-400">{log.reason ?? "—"}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -319,7 +319,7 @@ export default function SettingsPage() {
           <form onSubmit={handleAddBenchmark} className="space-y-3 text-xs">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="font-medium text-slate-700">Category</label>
+                <label className="font-medium text-slate-300">Category</label>
                 <NativeSelect value={bmCategory} onChange={(e) => setBmCategory(e.target.value as CategorySlug)} className="mt-1">
                   {state.categories.map((c) => (
                     <option key={c.id} value={c.slug}>{c.name}</option>
@@ -327,44 +327,44 @@ export default function SettingsPage() {
                 </NativeSelect>
               </div>
               <div>
-                <label className="font-medium text-slate-700">Semantic version</label>
+                <label className="font-medium text-slate-300">Semantic version</label>
                 <Input value={bmVersion} onChange={(e) => setBmVersion(e.target.value)} placeholder="1.1.0" className="mt-1" required />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="font-medium text-slate-700">Metric key</label>
+                <label className="font-medium text-slate-300">Metric key</label>
                 <Input value={bmMetricKey} onChange={(e) => setBmMetricKey(e.target.value)} className="mt-1" required />
               </div>
               <div>
-                <label className="font-medium text-slate-700">Benchmark name</label>
+                <label className="font-medium text-slate-300">Benchmark name</label>
                 <Input value={bmName} onChange={(e) => setBmName(e.target.value)} className="mt-1" required />
               </div>
             </div>
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="font-medium text-slate-700">Target value</label>
+                <label className="font-medium text-slate-300">Target value</label>
                 <Input type="number" step="0.01" value={bmTarget} onChange={(e) => setBmTarget(e.target.value)} className="mt-1" required />
               </div>
               <div>
-                <label className="font-medium text-slate-700">Display</label>
+                <label className="font-medium text-slate-300">Display</label>
                 <Input value={bmDisplay} onChange={(e) => setBmDisplay(e.target.value)} placeholder="<= 0.75" className="mt-1" required />
               </div>
               <div>
-                <label className="font-medium text-slate-700">Unit</label>
+                <label className="font-medium text-slate-300">Unit</label>
                 <Input value={bmUnit} onChange={(e) => setBmUnit(e.target.value)} className="mt-1" required />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="font-medium text-slate-700">Direction</label>
+                <label className="font-medium text-slate-300">Direction</label>
                 <NativeSelect value={bmDirection} onChange={(e) => setBmDirection(e.target.value as "higher" | "lower")} className="mt-1">
                   <option value="lower">Lower is better</option>
                   <option value="higher">Higher is better</option>
                 </NativeSelect>
               </div>
               <div>
-                <label className="font-medium text-slate-700">Status</label>
+                <label className="font-medium text-slate-300">Status</label>
                 <NativeSelect value={bmStatus} onChange={(e) => setBmStatus(e.target.value as "provisional" | "validated")} className="mt-1">
                   <option value="provisional">Provisional</option>
                   <option value="validated">Validated</option>
@@ -372,11 +372,11 @@ export default function SettingsPage() {
               </div>
             </div>
             <div>
-              <label className="font-medium text-slate-700">Metric label</label>
+              <label className="font-medium text-slate-300">Metric label</label>
               <Input value={bmLabel} onChange={(e) => setBmLabel(e.target.value)} className="mt-1" required />
             </div>
             <div>
-              <label className="font-medium text-slate-700">Source or justification</label>
+              <label className="font-medium text-slate-300">Source or justification</label>
               <Textarea value={bmJustification} onChange={(e) => setBmJustification(e.target.value)} placeholder="Explain why this target changed..." className="mt-1" required />
             </div>
             {bmError && (

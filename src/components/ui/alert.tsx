@@ -11,11 +11,11 @@ export function Alert({
   children: React.ReactNode;
 }) {
   const palette = {
-    info: "border-blue-200 bg-blue-50/70 text-blue-900",
-    warning: "border-amber-200 bg-amber-50/80 text-amber-950",
-    danger: "border-red-200 bg-red-50/80 text-red-900",
-    success: "border-emerald-200 bg-emerald-50/80 text-emerald-900",
-    neutral: "border-slate-200 bg-slate-50 text-slate-800",
+    info: "border-blue-500/30 bg-blue-500/10 text-blue-200",
+    warning: "border-amber-500/30 bg-amber-500/10 text-amber-200",
+    danger: "border-red-500/30 bg-red-500/10 text-red-200",
+    success: "border-emerald-500/30 bg-emerald-500/10 text-emerald-200",
+    neutral: "border-slate-700/80 bg-slate-800/60 text-slate-200",
   }[variant];
 
   return (

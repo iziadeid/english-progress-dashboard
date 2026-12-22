@@ -221,7 +221,7 @@ export function ImportAssessmentDialog({
 
           <TabsContent value="json" className="space-y-3">
             <div className="flex justify-between items-center">
-              <span className="text-xs text-slate-600">
+              <span className="text-xs text-slate-400">
                 Paste JSON matching the documented contract.
               </span>
               <Button
@@ -254,9 +254,9 @@ export function ImportAssessmentDialog({
           </TabsContent>
 
           <TabsContent value="csv" className="space-y-3">
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-slate-400">
               Expected columns:{" "}
-              <code className="rounded bg-slate-100 px-1 py-0.5 text-[11px]">
+              <code className="rounded bg-slate-800 border border-slate-700 px-1 py-0.5 text-[11px] text-slate-200">
                 assessmentName,assessmentDate,runLabel,categorySlug,metricKey,metricName,numericValue,unit,numerator,denominator
               </code>
             </p>

@@ -97,10 +97,10 @@ export default function ReportsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-50">
             Reports &amp; Exports
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-400">
             Export clean CSV and JSON reports ready for archiving or future analysis by an AI assistant.
           </p>
         </div>
@@ -144,7 +144,7 @@ export default function ReportsPage() {
         </CardHeader>
         <CardContent className="p-0">
           {rows.length === 0 ? (
-            <div className="p-6 text-sm text-slate-600">
+            <div className="p-6 text-sm text-slate-400">
               No records available in this report yet.
             </div>
           ) : (
@@ -170,7 +170,7 @@ export default function ReportsPage() {
             </Table>
           )}
           {rows.length > 25 && (
-            <div className="border-t border-slate-100 px-4 py-2.5 text-xs text-slate-500">
+            <div className="border-t border-slate-800 px-4 py-2.5 text-xs text-slate-400">
               Showing first 25 preview rows. Export CSV or JSON to download all {rows.length} rows.
             </div>
           )}

@@ -45,10 +45,10 @@ export default function AssessmentsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-50">
             Assessments
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-400">
             Dual-run verification pipeline. Original Run A and Run B snapshots stay immutable, and disagreements are never averaged automatically.
           </p>
         </div>
@@ -73,7 +73,7 @@ export default function AssessmentsPage() {
                   {step}
                 </Badge>
                 {i < workflowSteps.length - 1 && (
-                  <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
+                  <ArrowRight className="h-3.5 w-3.5 text-slate-500" />
                 )}
               </div>
             ))}
@@ -119,13 +119,13 @@ export default function AssessmentsPage() {
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
                           href={`/assessments/${a.id}`}
-                          className="font-semibold text-slate-900 hover:text-blue-700 hover:underline"
+                          className="font-semibold text-slate-100 hover:text-blue-400 hover:underline"
                         >
                           {a.name}
                         </Link>
                         {a.isDemo && <Badge variant="neutral">Example</Badge>}
                       </div>
-                      <p className="mt-0.5 text-xs text-slate-500 max-w-md line-clamp-2">
+                      <p className="mt-0.5 text-xs text-slate-400 max-w-md line-clamp-2">
                         {a.datasetDescription}
                       </p>
                     </TableCell>
@@ -165,7 +165,7 @@ export default function AssessmentsPage() {
                           aria-label={`Delete ${a.name}`}
                           onClick={() => setDeleteTarget({ id: a.id, name: a.name })}
                         >
-                          <Trash2 className="h-4 w-4 text-slate-500 hover:text-red-600" />
+                          <Trash2 className="h-4 w-4 text-slate-400 hover:text-red-400" />
                         </Button>
                       </div>
                     </TableCell>

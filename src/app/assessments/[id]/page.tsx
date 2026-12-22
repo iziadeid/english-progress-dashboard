@@ -96,19 +96,19 @@ function AssessmentDetailContent({
         <div>
           <Link
             href="/assessments"
-            className="mb-2 inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-900"
+            className="mb-2 inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-slate-100"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             All assessments
           </Link>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-50">
               {assessment.name}
             </h1>
             <AssessmentStatusBadge status={assessment.status} />
             {assessment.isDemo && <Badge variant="neutral">Example data</Badge>}
           </div>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-400">
             {assessment.datasetDescription}
           </p>
         </div>
@@ -187,7 +187,7 @@ function AssessmentDetailContent({
               )}
             </CardHeader>
             {run?.notes && (
-              <CardContent className="text-xs text-slate-600">{run.notes}</CardContent>
+              <CardContent className="text-xs text-slate-400">{run.notes}</CardContent>
             )}
           </Card>
         ))}
@@ -253,21 +253,21 @@ function AssessmentDetailContent({
                     return (
                       <TableRow key={d.metricKey}>
                         <TableCell>
-                          <div className="font-medium text-slate-900 text-xs">{d.metricName}</div>
-                          <div className="text-[11px] text-slate-500">{d.unit}</div>
+                          <div className="font-medium text-slate-100 text-xs">{d.metricName}</div>
+                          <div className="text-[11px] text-slate-400">{d.unit}</div>
                         </TableCell>
                         <TableCell className="text-right tabular-nums text-xs">
                           <div>{d.runAValue ?? "Not assessed"}</div>
-                          {fracA && <div className="text-[11px] text-slate-400">{fracA}</div>}
+                          {fracA && <div className="text-[11px] text-slate-500">{fracA}</div>}
                         </TableCell>
                         <TableCell className="text-right tabular-nums text-xs">
                           <div>{d.runBValue ?? "Not assessed"}</div>
-                          {fracB && <div className="text-[11px] text-slate-400">{fracB}</div>}
+                          {fracB && <div className="text-[11px] text-slate-500">{fracB}</div>}
                         </TableCell>
                         <TableCell className="text-right tabular-nums text-xs">
                           {d.difference !== null ? (d.difference > 0 ? `+${d.difference}` : d.difference) : "Missing"}
                           {d.countDifference !== null && (
-                            <div className="text-[11px] text-slate-400">
+                            <div className="text-[11px] text-slate-500">
                               Δn={d.countDifference > 0 ? `+${d.countDifference}` : d.countDifference}
                             </div>
                           )}
@@ -283,7 +283,7 @@ function AssessmentDetailContent({
                         </TableCell>
                         <TableCell className="min-w-[260px]">
                           {!d.needsManualReview ? (
-                            <span className="text-xs text-slate-500">Auto-accepted (exact match)</span>
+                            <span className="text-xs text-slate-400">Auto-accepted (exact match)</span>
                           ) : (
                             <div className="space-y-1.5">
                               <div className="flex flex-wrap gap-1.5">
@@ -367,7 +367,7 @@ function AssessmentDetailContent({
                                 className="h-7 text-xs"
                               />
                               {resolved && (
-                                <p className="text-[11px] text-emerald-700 font-medium">
+                                <p className="text-[11px] text-emerald-400 font-medium">
                                   Resolved → {resolved.selectedSource} ({resolved.resolvedValue ?? "Not assessed"})
                                 </p>
                               )}
@@ -392,17 +392,17 @@ function AssessmentDetailContent({
                 {comparison.classificationDisagreements.map((c) => (
                   <div
                     key={c.itemKey}
-                    className="rounded-md border border-amber-200 bg-amber-50/50 p-3 text-xs space-y-1.5"
+                    className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs space-y-1.5"
                   >
-                    <p className="font-semibold text-slate-900">{c.label}</p>
-                    {c.example && <p className="italic text-slate-700">&ldquo;{c.example}&rdquo;</p>}
+                    <p className="font-semibold text-slate-100">{c.label}</p>
+                    {c.example && <p className="italic text-slate-300">&ldquo;{c.example}&rdquo;</p>}
                     <div className="grid gap-2 sm:grid-cols-2 pt-1">
-                      <div className="rounded bg-white border border-slate-200 p-2">
-                        <span className="font-semibold text-slate-500">Run A:</span>{" "}
+                      <div className="rounded-md bg-[#0d1118] border border-slate-800 p-2 text-slate-200">
+                        <span className="font-semibold text-slate-400">Run A:</span>{" "}
                         {c.runAClassification ?? "Missing"}
                       </div>
-                      <div className="rounded bg-white border border-slate-200 p-2">
-                        <span className="font-semibold text-slate-500">Run B:</span>{" "}
+                      <div className="rounded-md bg-[#0d1118] border border-slate-800 p-2 text-slate-200">
+                        <span className="font-semibold text-slate-400">Run B:</span>{" "}
                         {c.runBClassification ?? "Missing"}
                       </div>
                     </div>
@@ -423,7 +423,7 @@ function AssessmentDetailContent({
             <CardContent className="space-y-3">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
                 <div className="max-w-xs flex-1">
-                  <label className="text-xs font-medium text-slate-700">Reviewer name</label>
+                  <label className="text-xs font-medium text-slate-300">Reviewer name</label>
                   <Input
                     value={reviewerName}
                     onChange={(e) => setReviewerName(e.target.value)}
@@ -438,7 +438,7 @@ function AssessmentDetailContent({
                 </Button>
               </div>
               {unresolvedCount > 0 && (
-                <p className="text-xs text-amber-800">
+                <p className="text-xs text-amber-300">
                   {unresolvedCount} unresolved discrepancy item(s) remain. Select a resolution above before approving.
                 </p>
               )}
@@ -468,7 +468,7 @@ export default function AssessmentDetailPage({
   params: Promise<{ id: string }>;
 }) {
   return (
-    <Suspense fallback={<div className="py-8 text-sm text-slate-500">Loading assessment...</div>}>
+    <Suspense fallback={<div className="py-8 text-sm text-slate-400">Loading assessment...</div>}>
       <AssessmentDetailContent params={params} />
     </Suspense>
   );

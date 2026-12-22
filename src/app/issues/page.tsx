@@ -171,10 +171,10 @@ function IssuesContent() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-50">
             Issues Database
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-400">
             Recurring weaknesses are grouped under one underlying issue with supporting examples attached — never duplicated per occurrence.
           </p>
         </div>
@@ -232,7 +232,7 @@ function IssuesContent() {
               onChange={(e) => setDateFrom(e.target.value)}
             />
           </div>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
             <div className="flex items-center gap-2">
               <Input
                 value={typeFilter}
@@ -241,7 +241,7 @@ function IssuesContent() {
                 className="h-7 w-52 text-xs"
               />
               <span>
-                Showing <strong className="text-slate-800">{filteredIssues.length}</strong> of {state.issues.length} grouped issue(s)
+                Showing <strong className="text-slate-100">{filteredIssues.length}</strong> of {state.issues.length} grouped issue(s)
               </span>
             </div>
             {(search || catFilter !== "all" || priorityFilter !== "all" || statusFilter !== "all" || minFreq || dateFrom || typeFilter) && (
@@ -297,24 +297,24 @@ function IssuesContent() {
                     >
                       <TableCell className="max-w-[340px]">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-[11px] text-slate-500">
+                          <span className="font-mono text-[11px] text-slate-400">
                             {issue.issueCode}
                           </span>
-                          <span className="font-medium text-slate-900 hover:text-blue-700">
+                          <span className="font-medium text-slate-100 hover:text-blue-400">
                             {issue.title}
                           </span>
                         </div>
-                        <p className="mt-0.5 text-xs text-slate-500 line-clamp-1">
+                        <p className="mt-0.5 text-xs text-slate-400 line-clamp-1">
                           {issue.originalExample}
                         </p>
                       </TableCell>
                       <TableCell className="text-xs">
-                        <div className="font-medium text-slate-800">{cat?.shortName}</div>
-                        <div className="text-slate-500">{issue.subcategory.replace(/_/g, " ")}</div>
+                        <div className="font-medium text-slate-200">{cat?.shortName}</div>
+                        <div className="text-slate-400">{issue.subcategory.replace(/_/g, " ")}</div>
                       </TableCell>
                       <TableCell className="text-right tabular-nums text-xs">
-                        <div className="font-semibold">{issue.frequency}</div>
-                        <div className="text-slate-400">{exCount} ex.</div>
+                        <div className="font-semibold text-slate-100">{issue.frequency}</div>
+                        <div className="text-slate-500">{exCount} ex.</div>
                       </TableCell>
                       <TableCell className="text-xs whitespace-nowrap">
                         {formatDate(issue.lastDetectedDate)}
@@ -343,18 +343,18 @@ function IssuesContent() {
           {selectedIssue && (
             <div className="space-y-5 pr-4">
               <div>
-                <span className="font-mono text-xs text-slate-500">
+                <span className="font-mono text-xs text-slate-400">
                   {selectedIssue.issueCode}
                 </span>
                 <SheetTitle className="mt-1">{selectedIssue.title}</SheetTitle>
-                <p className="mt-1.5 text-sm text-slate-600">
+                <p className="mt-1.5 text-sm text-slate-400">
                   {selectedIssue.description}
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-medium text-slate-600">Status</label>
+                  <label className="text-xs font-medium text-slate-300">Status</label>
                   <NativeSelect
                     value={selectedIssue.status}
                     onChange={(e) =>
@@ -371,7 +371,7 @@ function IssuesContent() {
                   </NativeSelect>
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-slate-600">Priority</label>
+                  <label className="text-xs font-medium text-slate-300">Priority</label>
                   <NativeSelect
                     value={selectedIssue.priority}
                     onChange={(e) =>
@@ -388,23 +388,23 @@ function IssuesContent() {
                 </div>
               </div>
 
-              <div className="rounded-md border border-slate-200 bg-slate-50 p-3.5 text-xs space-y-1.5">
+              <div className="rounded-lg border border-slate-800 bg-[#0d1118] p-3.5 text-xs space-y-1.5">
                 <div>
-                  <strong className="text-slate-800">Primary original:</strong>{" "}
-                  <span className="line-through text-red-700">{selectedIssue.originalExample}</span>
+                  <strong className="text-slate-200">Primary original:</strong>{" "}
+                  <span className="line-through text-red-400">{selectedIssue.originalExample}</span>
                 </div>
                 <div>
-                  <strong className="text-slate-800">Corrected:</strong>{" "}
-                  <span className="text-emerald-800">{selectedIssue.correctedExample}</span>
+                  <strong className="text-slate-200">Corrected:</strong>{" "}
+                  <span className="text-emerald-400">{selectedIssue.correctedExample}</span>
                 </div>
                 {selectedIssue.ruleExplanation && (
-                  <div className="pt-1 text-slate-600">
-                    <strong className="text-slate-800">Rule:</strong> {selectedIssue.ruleExplanation}
+                  <div className="pt-1 text-slate-400">
+                    <strong className="text-slate-200">Rule:</strong> {selectedIssue.ruleExplanation}
                   </div>
                 )}
               </div>
 
-              <div className="flex flex-wrap gap-2 text-xs text-slate-600">
+              <div className="flex flex-wrap gap-2 text-xs text-slate-400">
                 <Badge variant="neutral">Frequency: {selectedIssue.frequency}</Badge>
                 {selectedIssue.errorRate !== null && selectedIssue.errorRate !== undefined && (
                   <Badge variant="outline">
@@ -418,13 +418,13 @@ function IssuesContent() {
               {/* Linked recommendations */}
               {selectedRecs.length > 0 && (
                 <div className="space-y-1.5">
-                  <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                     Linked Recommendation(s)
                   </h4>
                   {selectedRecs.map((r) => (
-                    <div key={r.id} className="rounded-md border border-blue-200 bg-blue-50/50 p-2.5 text-xs">
-                      <p className="font-semibold text-blue-950">{r.title}</p>
-                      <p className="text-blue-900/80 mt-0.5">{r.targetedExercise}</p>
+                    <div key={r.id} className="rounded-lg border border-blue-500/30 bg-blue-500/10 p-2.5 text-xs">
+                      <p className="font-semibold text-blue-200">{r.title}</p>
+                      <p className="text-blue-300/80 mt-0.5">{r.targetedExercise}</p>
                     </div>
                   ))}
                 </div>
@@ -432,32 +432,32 @@ function IssuesContent() {
 
               {/* Grouped supporting examples */}
               <div className="space-y-2.5">
-                <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                   Supporting Examples ({selectedExamples.length})
                 </h4>
                 {selectedExamples.length === 0 ? (
-                  <p className="text-xs text-slate-500">No extra examples logged yet.</p>
+                  <p className="text-xs text-slate-400">No extra examples logged yet.</p>
                 ) : (
                   selectedExamples.map((ex) => (
-                    <div key={ex.id} className="rounded-md border border-slate-200 p-3 text-xs space-y-1">
-                      <div className="flex justify-between gap-2 text-[11px] text-slate-500">
+                    <div key={ex.id} className="rounded-lg border border-slate-800 bg-[#0d1118]/70 p-3 text-xs space-y-1">
+                      <div className="flex justify-between gap-2 text-[11px] text-slate-400">
                         <span>{ex.context ?? "Recorded occurrence"}</span>
                         <span>
                           {formatDate(ex.detectedDate)}
                           {ex.selfCorrected ? " · Self-corrected" : ""}
                         </span>
                       </div>
-                      <p className="line-through text-red-700/90">{ex.originalSentence}</p>
-                      <p className="text-emerald-800">{ex.correctedSentence}</p>
+                      <p className="line-through text-red-400/90">{ex.originalSentence}</p>
+                      <p className="text-emerald-400">{ex.correctedSentence}</p>
                     </div>
                   ))
                 )}
 
                 <form
                   onSubmit={handleAddExample}
-                  className="rounded-md border border-dashed border-slate-300 p-3 space-y-2"
+                  className="rounded-lg border border-dashed border-slate-700 bg-[#0d1118]/40 p-3 space-y-2"
                 >
-                  <p className="text-xs font-semibold text-slate-800">
+                  <p className="text-xs font-semibold text-slate-200">
                     Add supporting example (increments frequency)
                   </p>
                   <Input
@@ -480,7 +480,7 @@ function IssuesContent() {
                     placeholder="Context (optional)"
                     className="h-8 text-xs"
                   />
-                  <label className="flex items-center gap-2 text-xs text-slate-700">
+                  <label className="flex items-center gap-2 text-xs text-slate-300">
                     <input
                       type="checkbox"
                       checked={exSelfCorrected}
@@ -494,11 +494,11 @@ function IssuesContent() {
                 </form>
               </div>
 
-              <div className="border-t border-slate-200 pt-3 flex justify-end">
+              <div className="border-t border-slate-800 pt-3 flex justify-end">
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-red-700 hover:bg-red-50 hover:text-red-800"
+                  className="text-red-400 hover:bg-red-500/10 hover:text-red-300"
                   onClick={() => setDeleteTargetId(selectedIssue.id)}
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -522,7 +522,7 @@ function IssuesContent() {
           <form onSubmit={handleCreateIssue} className="space-y-3 text-xs">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="font-medium text-slate-700">Category</label>
+                <label className="font-medium text-slate-300">Category</label>
                 <NativeSelect
                   value={newCat}
                   onChange={(e) => setNewCat(e.target.value as CategorySlug)}
@@ -534,7 +534,7 @@ function IssuesContent() {
                 </NativeSelect>
               </div>
               <div>
-                <label className="font-medium text-slate-700">Subcategory / type</label>
+                <label className="font-medium text-slate-300">Subcategory / type</label>
                 <Input
                   value={newSubcat}
                   onChange={(e) => setNewSubcat(e.target.value)}
@@ -545,7 +545,7 @@ function IssuesContent() {
               </div>
             </div>
             <div>
-              <label className="font-medium text-slate-700">Title</label>
+              <label className="font-medium text-slate-300">Title</label>
               <Input
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
@@ -555,7 +555,7 @@ function IssuesContent() {
               />
             </div>
             <div>
-              <label className="font-medium text-slate-700">Description</label>
+              <label className="font-medium text-slate-300">Description</label>
               <Textarea
                 value={newDesc}
                 onChange={(e) => setNewDesc(e.target.value)}
@@ -566,25 +566,25 @@ function IssuesContent() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="font-medium text-slate-700">Original example</label>
+                <label className="font-medium text-slate-300">Original example</label>
                 <Input value={newOrig} onChange={(e) => setNewOrig(e.target.value)} className="mt-1" required />
               </div>
               <div>
-                <label className="font-medium text-slate-700">Corrected example</label>
+                <label className="font-medium text-slate-300">Corrected example</label>
                 <Input value={newCorr} onChange={(e) => setNewCorr(e.target.value)} className="mt-1" required />
               </div>
             </div>
             <div>
-              <label className="font-medium text-slate-700">Rule explanation (optional)</label>
+              <label className="font-medium text-slate-300">Rule explanation (optional)</label>
               <Input value={newRule} onChange={(e) => setNewRule(e.target.value)} className="mt-1" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="font-medium text-slate-700">Observed frequency</label>
+                <label className="font-medium text-slate-300">Observed frequency</label>
                 <Input type="number" min={1} value={newFreq} onChange={(e) => setNewFreq(Number(e.target.value))} className="mt-1" />
               </div>
               <div>
-                <label className="font-medium text-slate-700">Priority</label>
+                <label className="font-medium text-slate-300">Priority</label>
                 <NativeSelect value={newPriority} onChange={(e) => setNewPriority(e.target.value as IssuePriority)} className="mt-1">
                   <option value="high">High</option>
                   <option value="medium">Medium</option>
@@ -621,7 +621,7 @@ function IssuesContent() {
 
 export default function IssuesPage() {
   return (
-    <Suspense fallback={<div className="text-sm text-slate-500">Loading issues...</div>}>
+    <Suspense fallback={<div className="text-sm text-slate-400">Loading issues...</div>}>
       <IssuesContent />
     </Suspense>
   );

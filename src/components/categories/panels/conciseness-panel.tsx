@@ -73,13 +73,13 @@ export function ConcisenessPanel({ assessmentId }: { assessmentId: string }) {
           </CardHeader>
           <CardContent>
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-semibold tabular-nums">
+              <span className="text-2xl font-semibold text-slate-50 tabular-nums">
                 {proxyMetric?.numericValue ?? "—"}%
               </span>
               <Badge variant="neutral">Descriptive proxy only</Badge>
             </div>
             {proxyMetric?.numerator !== null && proxyMetric?.denominator !== null && proxyMetric && (
-              <p className="text-xs text-slate-500 mt-1 tabular-nums">
+              <p className="text-xs text-slate-400 mt-1 tabular-nums">
                 Raw: {proxyMetric.numerator} / {proxyMetric.denominator} sampled turns
               </p>
             )}
@@ -93,10 +93,10 @@ export function ConcisenessPanel({ assessmentId }: { assessmentId: string }) {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-semibold tabular-nums">
+            <div className="text-2xl font-semibold text-slate-50 tabular-nums">
               {reformulationPct !== null ? `${reformulationPct}%` : "Not assessed"}
             </div>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               Provisional target: &gt;= 85% ({preserved.length} / {reviewed.length} reviewed samples)
             </p>
           </CardContent>
@@ -118,11 +118,11 @@ export function ConcisenessPanel({ assessmentId }: { assessmentId: string }) {
         </CardHeader>
 
         {showAdd && (
-          <CardContent className="border-t border-slate-100 bg-slate-50/70 pt-4">
+          <CardContent className="border-t border-slate-800 bg-[#0d1118]/80 pt-4">
             <form onSubmit={handleAdd} className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-3">
                 <div className="sm:col-span-2">
-                  <label className="text-xs font-medium text-slate-700">Topic / turn label</label>
+                  <label className="text-xs font-medium text-slate-300">Topic / turn label</label>
                   <Input
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
@@ -132,7 +132,7 @@ export function ConcisenessPanel({ assessmentId }: { assessmentId: string }) {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-slate-700">Distinct idea count</label>
+                  <label className="text-xs font-medium text-slate-300">Distinct idea count</label>
                   <Input
                     type="number"
                     min={1}
@@ -144,7 +144,7 @@ export function ConcisenessPanel({ assessmentId }: { assessmentId: string }) {
                 </div>
               </div>
               <div>
-                <label className="text-xs font-medium text-slate-700">Original spoken excerpt</label>
+                <label className="text-xs font-medium text-slate-300">Original spoken excerpt</label>
                 <Textarea
                   value={originalExcerpt}
                   onChange={(e) => setOriginalExcerpt(e.target.value)}
@@ -179,13 +179,13 @@ export function ConcisenessPanel({ assessmentId }: { assessmentId: string }) {
                 return (
                   <TableRow key={s.id}>
                     <TableCell className="max-w-[300px]">
-                      <p className="text-xs font-semibold text-slate-900">{s.topic}</p>
-                      <p className="mt-1 text-xs text-slate-600">{s.originalExcerpt}</p>
-                      <p className="mt-1 text-[11px] text-slate-400 tabular-nums">
+                      <p className="text-xs font-semibold text-slate-100">{s.topic}</p>
+                      <p className="mt-1 text-xs text-slate-400">{s.originalExcerpt}</p>
+                      <p className="mt-1 text-[11px] text-slate-500 tabular-nums">
                         {s.originalWords} words · {s.ideaCount} ideas
                       </p>
                     </TableCell>
-                    <TableCell className="text-right tabular-nums whitespace-nowrap font-medium">
+                    <TableCell className="text-right tabular-nums whitespace-nowrap font-medium text-slate-100">
                       {wpi}
                     </TableCell>
                     <TableCell className="min-w-[220px]">
@@ -203,7 +203,7 @@ export function ConcisenessPanel({ assessmentId }: { assessmentId: string }) {
                         className="min-h-[60px] text-xs"
                       />
                       {s.reformulatedWords !== null && (
-                        <p className="mt-1 text-[11px] text-slate-500 tabular-nums">
+                        <p className="mt-1 text-[11px] text-slate-400 tabular-nums">
                           {s.reformulatedWords} words (
                           {Math.round(((s.originalWords - s.reformulatedWords) / s.originalWords) * 100)}% shorter)
                         </p>

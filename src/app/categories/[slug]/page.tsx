@@ -17,7 +17,7 @@ export default function CategoryDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense fallback={<div className="py-8 text-sm text-slate-500">Loading category...</div>}>
+    <Suspense fallback={<div className="py-8 text-sm text-slate-400">Loading category...</div>}>
       <CategoryDetailLoader params={params} />
     </Suspense>
   );

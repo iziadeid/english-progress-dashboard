@@ -53,7 +53,7 @@ export function VocabularyActivationPanel() {
   return (
     <div className="space-y-4">
       <Alert variant="neutral">
-        <Info className="h-4 w-4 shrink-0 mt-0.5 text-slate-600" />
+        <Info className="h-4 w-4 shrink-0 mt-0.5 text-slate-400" />
         <div className="text-xs leading-relaxed">
           <strong>40-Situation Blind Retrieval Protocol:</strong> Prompts are shown <em>without</em> revealing target words so genuine spontaneous retrieval can be tested. Generic words such as &ldquo;something&rdquo;, &ldquo;stuff&rdquo;, and &ldquo;whatever&rdquo; are not automatically classified as errors.
         </div>
@@ -65,10 +65,10 @@ export function VocabularyActivationPanel() {
             <CardDescription className="text-xs uppercase">Items Completed</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-semibold tabular-nums">
+            <div className="text-2xl font-semibold text-slate-50 tabular-nums">
               {completed.length} / {items.length}
             </div>
-            <p className="text-xs text-slate-500">Target test size: 40 situations</p>
+            <p className="text-xs text-slate-400">Target test size: 40 situations</p>
           </CardContent>
         </Card>
         <Card>
@@ -76,10 +76,10 @@ export function VocabularyActivationPanel() {
             <CardDescription className="text-xs uppercase">Successful Retrieval</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-semibold tabular-nums">
+            <div className="text-2xl font-semibold text-slate-50 tabular-nums">
               {retrievalPct !== null ? `${retrievalPct}%` : "Not assessed"}
             </div>
-            <p className="text-xs text-slate-500">Provisional target: &gt;= 80%</p>
+            <p className="text-xs text-slate-400">Provisional target: &gt;= 80%</p>
           </CardContent>
         </Card>
         <Card>
@@ -87,10 +87,10 @@ export function VocabularyActivationPanel() {
             <CardDescription className="text-xs uppercase">Blocking Lexical Gaps</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-semibold tabular-nums">
+            <div className="text-2xl font-semibold text-slate-50 tabular-nums">
               {blockingPct !== null ? `${blockingPct}%` : "Not assessed"}
             </div>
-            <p className="text-xs text-slate-500">Provisional target: &lt;= 10%</p>
+            <p className="text-xs text-slate-400">Provisional target: &lt;= 10%</p>
           </CardContent>
         </Card>
       </div>
@@ -129,10 +129,10 @@ export function VocabularyActivationPanel() {
         </CardHeader>
 
         {showAdd && (
-          <CardContent className="border-t border-slate-100 bg-slate-50/70 pt-4">
+          <CardContent className="border-t border-slate-800 bg-[#0d1118]/80 pt-4">
             <form onSubmit={handleAdd} className="grid gap-3 md:grid-cols-3">
               <div className="md:col-span-2">
-                <label className="text-xs font-medium text-slate-700">Situation prompt (no target word)</label>
+                <label className="text-xs font-medium text-slate-300">Situation prompt (no target word)</label>
                 <Textarea
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
@@ -143,7 +143,7 @@ export function VocabularyActivationPanel() {
               </div>
               <div className="space-y-2">
                 <div>
-                  <label className="text-xs font-medium text-slate-700">Context</label>
+                  <label className="text-xs font-medium text-slate-300">Context</label>
                   <Input
                     value={context}
                     onChange={(e) => setContext(e.target.value)}
@@ -152,7 +152,7 @@ export function VocabularyActivationPanel() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-slate-700">Hidden target meaning</label>
+                  <label className="text-xs font-medium text-slate-300">Hidden target meaning</label>
                   <Input
                     value={intendedMeaning}
                     onChange={(e) => setIntendedMeaning(e.target.value)}
@@ -187,7 +187,7 @@ export function VocabularyActivationPanel() {
               {items.map((item) => (
                 <TableRow key={item.id}>
                   <TableCell className="max-w-[280px]">
-                    <p className="text-xs font-medium text-slate-900">{item.situationPrompt}</p>
+                    <p className="text-xs font-medium text-slate-100">{item.situationPrompt}</p>
                     <Badge variant="neutral" className="mt-1">{item.context}</Badge>
                   </TableCell>
                   <TableCell className="min-w-[190px]">
@@ -232,10 +232,10 @@ export function VocabularyActivationPanel() {
                     </NativeSelect>
                   </TableCell>
                   {revealTargets && (
-                    <TableCell className="text-xs text-slate-700 min-w-[180px]">
-                      <div className="font-medium">{item.intendedMeaning}</div>
+                    <TableCell className="text-xs text-slate-300 min-w-[180px]">
+                      <div className="font-medium text-slate-100">{item.intendedMeaning}</div>
                       {item.betterExpression && (
-                        <div className="text-emerald-800 mt-0.5">{item.betterExpression}</div>
+                        <div className="text-emerald-400 mt-0.5">{item.betterExpression}</div>
                       )}
                     </TableCell>
                   )}

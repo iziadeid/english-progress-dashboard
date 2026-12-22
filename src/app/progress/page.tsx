@@ -119,10 +119,10 @@ export default function ProgressPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-50">
           Progress Tracking
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-slate-400">
           Longitudinal comparisons preserving raw numerators, denominators, word counts, and task context. No historical data is ever fabricated.
         </p>
       </div>
@@ -140,7 +140,7 @@ export default function ProgressPage() {
       <Card>
         <CardContent className="pt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label className="text-xs font-medium text-slate-600">Category</label>
+            <label className="text-xs font-medium text-slate-300">Category</label>
             <NativeSelect
               value={catFilter}
               onChange={(e) => setCatFilter(e.target.value)}
@@ -153,7 +153,7 @@ export default function ProgressPage() {
             </NativeSelect>
           </div>
           <div>
-            <label className="text-xs font-medium text-slate-600">Metric</label>
+            <label className="text-xs font-medium text-slate-300">Metric</label>
             <NativeSelect
               value={effectiveMetricKey}
               onChange={(e) => setSelectedMetricKey(e.target.value)}
@@ -165,7 +165,7 @@ export default function ProgressPage() {
             </NativeSelect>
           </div>
           <div>
-            <label className="text-xs font-medium text-slate-600">Date from</label>
+            <label className="text-xs font-medium text-slate-300">Date from</label>
             <Input
               type="date"
               value={dateFrom}
@@ -174,7 +174,7 @@ export default function ProgressPage() {
             />
           </div>
           <div>
-            <label className="text-xs font-medium text-slate-600">Date to</label>
+            <label className="text-xs font-medium text-slate-300">Date to</label>
             <Input
               type="date"
               value={dateTo}
@@ -206,19 +206,21 @@ export default function ProgressPage() {
             <div className="h-[290px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartPoints} margin={{ top: 10, right: 20, left: -8, bottom: 8 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: "#475569" }} />
-                  <YAxis tick={{ fontSize: 11, fill: "#475569" }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: "#94a3b8" }} axisLine={{ stroke: "#334155" }} tickLine={{ stroke: "#334155" }} />
+                  <YAxis tick={{ fontSize: 11, fill: "#94a3b8" }} axisLine={{ stroke: "#334155" }} tickLine={{ stroke: "#334155" }} />
                   <Tooltip
-                    contentStyle={{ borderRadius: "8px", border: "1px solid #e2e8f0", fontSize: "12px" }}
+                    contentStyle={{ backgroundColor: "#0f172a", borderRadius: "8px", border: "1px solid #334155", fontSize: "12px", color: "#f1f5f9" }}
+                    labelStyle={{ color: "#e2e8f0" }}
+                    itemStyle={{ color: "#93c5fd" }}
                   />
                   <Line
                     type="monotone"
                     dataKey="value"
                     name="Measured value"
-                    stroke="#1d4ed8"
+                    stroke="#60a5fa"
                     strokeWidth={2}
-                    dot={{ r: 4 }}
+                    dot={{ r: 4, fill: "#60a5fa" }}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -250,21 +252,21 @@ export default function ProgressPage() {
               Requires verified assessments spanning at least a 10-day window.
             </CardDescription>
           </CardHeader>
-          <CardContent className="text-sm text-slate-600">
+          <CardContent className="text-sm text-slate-400">
             {hasMultiWindow && chartPoints.length >= 2 ? (
               <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-md border border-slate-200 p-3">
-                  <p className="text-xs text-slate-500">Earliest window</p>
-                  <p className="text-xl font-semibold text-slate-900 tabular-nums mt-1">
+                <div className="rounded-lg border border-slate-800 bg-[#0d1118] p-3">
+                  <p className="text-xs text-slate-400">Earliest window</p>
+                  <p className="text-xl font-semibold text-slate-50 tabular-nums mt-1">
                     {chartPoints[0].value} {chartPoints[0].unit}
                   </p>
                   <p className="text-[11px] text-slate-500 mt-1">
                     {chartPoints[0].label} · Raw {chartPoints[0].raw}
                   </p>
                 </div>
-                <div className="rounded-md border border-slate-200 p-3">
-                  <p className="text-xs text-slate-500">Latest window</p>
-                  <p className="text-xl font-semibold text-slate-900 tabular-nums mt-1">
+                <div className="rounded-lg border border-slate-800 bg-[#0d1118] p-3">
+                  <p className="text-xs text-slate-400">Latest window</p>
+                  <p className="text-xl font-semibold text-slate-50 tabular-nums mt-1">
                     {chartPoints[chartPoints.length - 1].value}{" "}
                     {chartPoints[chartPoints.length - 1].unit}
                   </p>
@@ -290,23 +292,23 @@ export default function ProgressPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="grid grid-cols-3 gap-3 text-center">
-            <div className="rounded-md border border-slate-200 p-3">
-              <div className="text-xl font-semibold text-blue-700 tabular-nums">
+            <div className="rounded-lg border border-slate-800 bg-[#0d1118] p-3">
+              <div className="text-xl font-semibold text-blue-400 tabular-nums">
                 {state.practiceSessions.length}
               </div>
-              <p className="text-[11px] text-slate-500 mt-0.5">Sessions logged</p>
+              <p className="text-[11px] text-slate-400 mt-0.5">Sessions logged</p>
             </div>
-            <div className="rounded-md border border-slate-200 p-3">
-              <div className="text-xl font-semibold text-emerald-700 tabular-nums">
+            <div className="rounded-lg border border-slate-800 bg-[#0d1118] p-3">
+              <div className="text-xl font-semibold text-emerald-400 tabular-nums">
                 {resolvedIssues.length}
               </div>
-              <p className="text-[11px] text-slate-500 mt-0.5">Resolved issues</p>
+              <p className="text-[11px] text-slate-400 mt-0.5">Resolved issues</p>
             </div>
-            <div className="rounded-md border border-slate-200 p-3">
-              <div className="text-xl font-semibold text-amber-700 tabular-nums">
+            <div className="rounded-lg border border-slate-800 bg-[#0d1118] p-3">
+              <div className="text-xl font-semibold text-amber-400 tabular-nums">
                 {recurringIssues.length}
               </div>
-              <p className="text-[11px] text-slate-500 mt-0.5">High-freq recurring</p>
+              <p className="text-[11px] text-slate-400 mt-0.5">High-freq recurring</p>
             </div>
           </CardContent>
         </Card>
@@ -339,7 +341,7 @@ export default function ProgressPage() {
                 );
                 return (
                   <TableRow key={a.id}>
-                    <TableCell className="font-medium">
+                    <TableCell className="font-medium text-slate-100">
                       {a.name}
                       {a.isDemo && (
                         <Badge variant="neutral" className="ml-2">Example</Badge>
@@ -351,7 +353,7 @@ export default function ProgressPage() {
                     <TableCell className="text-right tabular-nums text-xs">
                       {a.totalWordCount.toLocaleString()}
                     </TableCell>
-                    <TableCell className="text-right tabular-nums font-medium">
+                    <TableCell className="text-right tabular-nums font-medium text-slate-100">
                       {m && m.numericValue !== null
                         ? `${m.numericValue} ${m.unit}`
                         : "Not assessed"}
@@ -359,7 +361,7 @@ export default function ProgressPage() {
                     <TableCell className="text-right tabular-nums text-xs">
                       {formatRawFraction(m?.numerator, m?.denominator) ?? "—"}
                     </TableCell>
-                    <TableCell className="text-xs text-slate-600">
+                    <TableCell className="text-xs text-slate-400">
                       {a.taskContext.difficulty ?? "—"} · {a.taskContext.register ?? "—"}
                     </TableCell>
                   </TableRow>

@@ -25,7 +25,7 @@ export function LinkingFlexibilityPanel({
   if (entries.length === 0) {
     return (
       <Card>
-        <CardContent className="py-6 text-sm text-slate-600">
+        <CardContent className="py-6 text-sm text-slate-400">
           No linking relationship breakdown is attached to this assessment yet.
         </CardContent>
       </Card>
@@ -51,8 +51,8 @@ export function LinkingFlexibilityPanel({
             <CardDescription className="text-xs uppercase">Types Covered</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-semibold tabular-nums">{coveredCount} / 7</div>
-            <p className="text-xs text-slate-500">Provisional target: &gt;= 5/7</p>
+            <div className="text-2xl font-semibold text-slate-50 tabular-nums">{coveredCount} / 7</div>
+            <p className="text-xs text-slate-400">Provisional target: &gt;= 5/7</p>
           </CardContent>
         </Card>
         <Card>
@@ -60,8 +60,8 @@ export function LinkingFlexibilityPanel({
             <CardDescription className="text-xs uppercase">Multi-Structure Types</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-semibold tabular-nums">{multiFormCount} / 7</div>
-            <p className="text-xs text-slate-500">Provisional target: &gt;= 4/7</p>
+            <div className="text-2xl font-semibold text-slate-50 tabular-nums">{multiFormCount} / 7</div>
+            <p className="text-xs text-slate-400">Provisional target: &gt;= 4/7</p>
           </CardContent>
         </Card>
         <Card>
@@ -69,10 +69,10 @@ export function LinkingFlexibilityPanel({
             <CardDescription className="text-xs uppercase">Single-Form Only</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-semibold text-amber-700 tabular-nums">
+            <div className="text-2xl font-semibold text-amber-400 tabular-nums">
               {singleFormCount} / 7
             </div>
-            <p className="text-xs text-slate-500">Relying on one identified connector</p>
+            <p className="text-xs text-slate-400">Relying on one identified connector</p>
           </CardContent>
         </Card>
       </div>
@@ -102,12 +102,12 @@ export function LinkingFlexibilityPanel({
                 return (
                   <TableRow key={entry.type}>
                     <TableCell>
-                      <div className="font-medium text-slate-900">{entry.label}</div>
-                      <p className="text-xs text-slate-500 mt-0.5 max-w-[210px]">{entry.note}</p>
+                      <div className="font-medium text-slate-100">{entry.label}</div>
+                      <p className="text-xs text-slate-400 mt-0.5 max-w-[210px]">{entry.note}</p>
                     </TableCell>
                     <TableCell>
                       {count === 0 ? (
-                        <span className="text-xs text-slate-500">None identified</span>
+                        <span className="text-xs text-slate-400">None identified</span>
                       ) : (
                         <div className="flex flex-wrap gap-1">
                           {entry.expressionsUsed.map((ex) => (
